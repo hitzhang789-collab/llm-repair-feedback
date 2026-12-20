@@ -1,0 +1,5 @@
+﻿size,rows,generations,reused,distinct_code,limit_records,limit_generated,input_tokens,output_tokens
+0.5,360,214,146,84,38,24,49569,29237
+1.5,360,214,146,82,12,9,46710,17843
+3,360,264,96,122,0,0,59444,23080
+7,360,268,92,151,0,0,58630,21043

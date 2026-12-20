@@ -1,0 +1,64 @@
+{
+  "size": "7",
+  "model": "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit",
+  "rev": "019cc73c45c770444708a6dd8690c66243cc5c80",
+  "tasks_sha256": "535cf7e1705937fad99616dea055314134e652f1896b8c714b98f4b3616730ed",
+  "device": "Apple M5",
+  "platform": "macOS-26.4.1-arm64-arm-64bit",
+  "python": "3.12.13",
+  "versions": {
+    "mlx": "0.32.5",
+    "mlx-lm": "0.30.7",
+    "transformers": "5.27.1",
+    "tokenizers": "0.23.3"
+  },
+  "max_tokens": 256,
+  "temperature": 0.0,
+  "seed": 42,
+  "system": "You repair Python 3 functions. Return exactly one complete function in a single Python code block. Keep the function name and arguments. Use built-ins only. No imports, no tests, no explanation. Do not modify the inputs.",
+  "stop": [
+    151643,
+    151645
+  ],
+  "rounds": [
+    {
+      "step": 0,
+      "rows": 36,
+      "generated": 36,
+      "output": 2572,
+      "input": 6290,
+      "seconds": 22.461,
+      "peak": 5545103864
+    },
+    {
+      "step": 1,
+      "rows": 108,
+      "generated": 81,
+      "output": 6109,
+      "input": 17749,
+      "seconds": 80.746,
+      "peak": 6269297020
+    },
+    {
+      "step": 2,
+      "rows": 108,
+      "generated": 85,
+      "output": 6873,
+      "input": 19106,
+      "seconds": 282.502,
+      "peak": 6314369300
+    },
+    {
+      "step": 3,
+      "prefill_batch": 2,
+      "completion_batch": 16,
+      "rows": 108,
+      "generated": 66,
+      "output": 5489,
+      "input": 15485,
+      "seconds": 95.092,
+      "peak": 5457076052
+    }
+  ],
+  "resumed_before_step": 3
+}
