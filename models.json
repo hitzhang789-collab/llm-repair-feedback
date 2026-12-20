@@ -1,0 +1,170 @@
+{
+  "0.5": {
+    "id": "mlx-community/Qwen2.5-Coder-0.5B-Instruct-4bit",
+    "sha": "6b16732e5af5cd9bd600186ad59fa618867ef7a4",
+    "files": {
+      "added_tokens.json": {
+        "size": 605,
+        "blob": "482ced4679301bf287ebb310bdd1790eb4514232"
+      },
+      "config.json": {
+        "size": 863,
+        "blob": "62e9eb9c51bfcfbbaa6c4138444c18acea984ec9"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model.safetensors": {
+        "size": 278064920,
+        "sha256": "162e6341bc937d1880cc7f76fbb80831f4fb30684345c59a7b055a5c716d25bd"
+      },
+      "model.safetensors.index.json": {
+        "size": 44209,
+        "blob": "8831428421e282132532f717fcaba43f8c7f5445"
+      },
+      "special_tokens_map.json": {
+        "size": 613,
+        "blob": "ac23c0aaa2434523c494330aeb79c58395378103"
+      },
+      "tokenizer.json": {
+        "size": 7031673,
+        "blob": "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      },
+      "tokenizer_config.json": {
+        "size": 7306,
+        "blob": "8adf747ccaf85ff9587338cee6ed6be027b98210"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  },
+  "1.5": {
+    "id": "mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit",
+    "sha": "b3252a2f97102b1fb1571fec2c9b27219a8536be",
+    "files": {
+      "added_tokens.json": {
+        "size": 605,
+        "blob": "482ced4679301bf287ebb310bdd1790eb4514232"
+      },
+      "config.json": {
+        "size": 785,
+        "blob": "12b73826a0821cfb6cd8d24f83ab5b55b2e2128a"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model.safetensors": {
+        "size": 868628559,
+        "sha256": "daeab4764fb420d161721791cf2e509e2de81a7af4223646e7bed2bf82c57b58"
+      },
+      "model.safetensors.index.json": {
+        "size": 51569,
+        "blob": "87eb58d416654c6c0ef987be30f6981a3176ffae"
+      },
+      "special_tokens_map.json": {
+        "size": 613,
+        "blob": "ac23c0aaa2434523c494330aeb79c58395378103"
+      },
+      "tokenizer.json": {
+        "size": 7031673,
+        "blob": "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      },
+      "tokenizer_config.json": {
+        "size": 7228,
+        "blob": "626207741cd3c44516466202246190c6b04bb201"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  },
+  "3": {
+    "id": "mlx-community/Qwen2.5-Coder-3B-Instruct-4bit",
+    "sha": "3dd939c621c08e5753d5b89f35a2642cd83b98ca",
+    "files": {
+      "added_tokens.json": {
+        "size": 605,
+        "blob": "482ced4679301bf287ebb310bdd1790eb4514232"
+      },
+      "config.json": {
+        "size": 865,
+        "blob": "df726c7cbef81d08b9ccff5702fa31568cbd6b99"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model.safetensors": {
+        "size": 1736293090,
+        "sha256": "d448aef7ea541ec604ec05f6aef13b80a0017c6cc7acb9261a005e0358995db9"
+      },
+      "model.safetensors.index.json": {
+        "size": 66290,
+        "blob": "89782d927f12268bc0b4df90e22cb686a017fb22"
+      },
+      "special_tokens_map.json": {
+        "size": 613,
+        "blob": "ac23c0aaa2434523c494330aeb79c58395378103"
+      },
+      "tokenizer.json": {
+        "size": 7031673,
+        "blob": "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      },
+      "tokenizer_config.json": {
+        "size": 7306,
+        "blob": "8adf747ccaf85ff9587338cee6ed6be027b98210"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  },
+  "7": {
+    "id": "mlx-community/Qwen2.5-Coder-7B-Instruct-4bit",
+    "sha": "019cc73c45c770444708a6dd8690c66243cc5c80",
+    "files": {
+      "added_tokens.json": {
+        "size": 605,
+        "blob": "482ced4679301bf287ebb310bdd1790eb4514232"
+      },
+      "config.json": {
+        "size": 787,
+        "blob": "d16e21f460cb7324ae62b6b0a5b63950d29315f4"
+      },
+      "merges.txt": {
+        "size": 1671853,
+        "blob": "31349551d90c7606f325fe0f11bbb8bd5fa0d7c7"
+      },
+      "model.safetensors": {
+        "size": 4284346255,
+        "sha256": "56a3d94706833f753e6c6b47ea57af8ef638cd8cc1d74eca1142ba640b26060e"
+      },
+      "model.safetensors.index.json": {
+        "size": 51711,
+        "blob": "669ba50dd3bc0e1ed5f31cd939a54d5dd37c3c85"
+      },
+      "special_tokens_map.json": {
+        "size": 613,
+        "blob": "ac23c0aaa2434523c494330aeb79c58395378103"
+      },
+      "tokenizer.json": {
+        "size": 7031673,
+        "blob": "d24314ef7f0afd1b678c2e24c767e19f24f86b0e"
+      },
+      "tokenizer_config.json": {
+        "size": 7308,
+        "blob": "482ccbc1096b0e9400e86e33f189681c2aebdab9"
+      },
+      "vocab.json": {
+        "size": 2776833,
+        "blob": "4783fe10ac3adce15ac8f358ef5462739852c569"
+      }
+    }
+  }
+}

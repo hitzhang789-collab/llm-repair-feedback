@@ -1,0 +1,5393 @@
+[
+  {
+    "id": "N01",
+    "spec": "For signed integer a and positive b, return a/b rounded to the nearest integer. Round exact ties away from zero.",
+    "buggy": "def rounded(a, b):\n    q, r = divmod(abs(a), b)\n    if 2*r > b:\n        q += 1\n    return -q if a < 0 else q",
+    "ref": "def rounded(a, b):\n    return (1 if a >= 0 else -1) * ((2*abs(a)+b)//(2*b))",
+    "visible": [
+      {
+        "args": [
+          5,
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          -8,
+          3
+        ],
+        "expected": -3
+      },
+      {
+        "args": [
+          0,
+          1
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          -1,
+          2
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          -5,
+          2
+        ],
+        "expected": -3
+      },
+      {
+        "args": [
+          7,
+          2
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          1,
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          2,
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          -1,
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          8,
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          4,
+          8
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          15,
+          10
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          -17,
+          5
+        ],
+        "expected": -3
+      },
+      {
+        "args": [
+          27,
+          6
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          -20,
+          9
+        ],
+        "expected": -2
+      }
+    ],
+    "name": "rounded"
+  },
+  {
+    "id": "N02",
+    "spec": "For n >= 1, count distinct prime factors of n. Multiple occurrences of a prime count once.",
+    "buggy": "def prime_count(n):\n    count, d = 0, 2\n    while d*d <= n:\n        if n % d == 0:\n            count += 1\n            n //= d\n        d += 1\n    return count + int(n > 1)",
+    "ref": "def prime_count(n):\n    return sum(n % d == 0 and all(d % k for k in range(2,d)) for d in range(2,n+1))",
+    "visible": [
+      {
+        "args": [
+          8
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          4
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          12
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          9
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          24
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          30
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          36
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          49
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          81
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          121
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          210
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          31
+        ],
+        "expected": 1
+      }
+    ],
+    "name": "prime_count"
+  },
+  {
+    "id": "N03",
+    "spec": "A bus repeats every day at the same minute of the day, departing first at minute start and every step minutes thereafter until midnight (excluded). Given now (0 to 1439), return the wait for the next bus, including a bus at now. 0 <= start < 1440, step > 0.",
+    "buggy": "def wait(now, start, step):\n    if now <= start:\n        return start - now\n    departure = start + ((now-start)//step + 1)*step\n    if departure >= 1440:\n        return 1440 - now + start\n    return departure - now",
+    "ref": "def wait(now, start, step):\n    return min((t-now)%1440 for t in range(start,1440,step))",
+    "visible": [
+      {
+        "args": [
+          80,
+          20,
+          30
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          77,
+          20,
+          30
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          0,
+          120,
+          12
+        ],
+        "expected": 120
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          0,
+          0,
+          30
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          22,
+          22,
+          70
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          100,
+          10,
+          30
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          128,
+          10,
+          30
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          1439,
+          60,
+          45
+        ],
+        "expected": 61
+      },
+      {
+        "args": [
+          1438,
+          0,
+          719
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1439,
+          0,
+          720
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          1130,
+          1100,
+          40
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          1320,
+          1200,
+          60
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          80,
+          0,
+          7
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          20,
+          50,
+          40
+        ],
+        "expected": 30
+      },
+      {
+        "args": [
+          1,
+          0,
+          1600
+        ],
+        "expected": 1439
+      }
+    ],
+    "name": "wait"
+  },
+  {
+    "id": "N04",
+    "spec": "Count all occurrences of decimal digit d (0 to 9) in the integers from 0 through n inclusive. Do not count leading zeros. n >= 0.",
+    "buggy": "def digit_total(n, d):\n    total = 0\n    for value in range(n+1):\n        while value:\n            total += int(value % 10 == d)\n            value //= 10\n    return total",
+    "ref": "def digit_total(n, d):\n    return sum(str(i).count(str(d)) for i in range(n+1))",
+    "visible": [
+      {
+        "args": [
+          10,
+          0
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          23,
+          2
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          4,
+          8
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          0,
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          0,
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1,
+          0
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          12,
+          1
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          100,
+          0
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          101,
+          1
+        ],
+        "expected": 23
+      },
+      {
+        "args": [
+          222,
+          2
+        ],
+        "expected": 69
+      },
+      {
+        "args": [
+          9,
+          9
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          15,
+          0
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          88,
+          8
+        ],
+        "expected": 18
+      },
+      {
+        "args": [
+          1000,
+          0
+        ],
+        "expected": 193
+      },
+      {
+        "args": [
+          310,
+          3
+        ],
+        "expected": 72
+      }
+    ],
+    "name": "digit_total"
+  },
+  {
+    "id": "N05",
+    "spec": "Return the minimum number of square tiles of side s needed to cover a w by h rectangle on an axis-aligned grid. Overhang is allowed, cutting is forbidden. All arguments are positive integers.",
+    "buggy": "def tiles(w, h, s):\n    area = w * h\n    tile_area = s * s\n    return (area + tile_area - 1) // tile_area",
+    "ref": "def tiles(w, h, s):\n    return (-(-w//s)) * (-(-h//s))",
+    "visible": [
+      {
+        "args": [
+          3,
+          3,
+          2
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          4,
+          6,
+          2
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          1,
+          1,
+          8
+        ],
+        "expected": 1
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          5,
+          5,
+          3
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          1,
+          9,
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          5,
+          15,
+          3
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          6,
+          9,
+          3
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          17,
+          4,
+          5
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          12,
+          12,
+          4
+        ],
+        "expected": 9
+      },
+      {
+        "args": [
+          9,
+          8,
+          2
+        ],
+        "expected": 20
+      },
+      {
+        "args": [
+          3,
+          8,
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          8,
+          3,
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          8,
+          8,
+          7
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          3,
+          100,
+          10
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          11,
+          21,
+          10
+        ],
+        "expected": 6
+      }
+    ],
+    "name": "tiles"
+  },
+  {
+    "id": "N06",
+    "spec": "Return the largest nonnegative integer k for which 1+2+...+k <= n. For n = 0 return 0. n is a nonnegative integer.",
+    "buggy": "def layers(n):\n    lo, hi = 0, n\n    while lo < hi:\n        mid = (lo + hi + 1) // 2\n        if mid * (mid+1) // 2 < n:\n            lo = mid\n        else:\n            hi = mid - 1\n    return lo",
+    "ref": "def layers(n):\n    return max(i for i in range(n+1) if i*(i+1) <= 2*n)",
+    "visible": [
+      {
+        "args": [
+          6
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          14
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          36
+        ],
+        "expected": 8
+      },
+      {
+        "args": [
+          55
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 13
+      }
+    ],
+    "name": "layers"
+  },
+  {
+    "id": "N07",
+    "spec": "Given an integer n >= 2, return the smallest divisor of n strictly larger than 1. Return n if n is prime.",
+    "buggy": "def smallest_divisor(n):\n    if n % 2 == 0:\n        return 2\n    d = 3\n    while d*d < n:\n        if n % d == 0:\n            return d\n        d += 2\n    return n",
+    "ref": "def smallest_divisor(n):\n    return next(i for i in range(2,n+1) if n%i == 0)",
+    "visible": [
+      {
+        "args": [
+          9
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          11
+        ],
+        "expected": 11
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          15
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          21
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          25
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          27
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          49
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          77
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          121
+        ],
+        "expected": 11
+      },
+      {
+        "args": [
+          169
+        ],
+        "expected": 13
+      },
+      {
+        "args": [
+          221
+        ],
+        "expected": 13
+      }
+    ],
+    "name": "smallest_divisor"
+  },
+  {
+    "id": "N08",
+    "spec": "Compute the number of trailing decimal zeros in n factorial, for a nonnegative integer n.",
+    "buggy": "def zeros(n):\n    count = 0\n    for k in range(5,n+1,5):\n        count += 1\n    return count",
+    "ref": "def zeros(n):\n    f = 1\n    for k in range(2,n+1): f *= k\n    return len(str(f)) - len(str(f).rstrip('0'))",
+    "visible": [
+      {
+        "args": [
+          25
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          6
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          4
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          5
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          10
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          20
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          24
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          26
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          49
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          50
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 24
+      },
+      {
+        "args": [
+          125
+        ],
+        "expected": 31
+      },
+      {
+        "args": [
+          250
+        ],
+        "expected": 62
+      }
+    ],
+    "name": "zeros"
+  },
+  {
+    "id": "N09",
+    "spec": "Return the number of positive integers <= n divisible by exactly one of a or b. n >= 0, a and b are positive and may be equal.",
+    "buggy": "def exclusive(n, a, b):\n    common = sum(1 for i in range(1,n+1) if i%a == 0 and i%b == 0)\n    return n//a + n//b - common",
+    "ref": "def exclusive(n, a, b):\n    return sum((i%a==0) != (i%b==0) for i in range(1,n+1))",
+    "visible": [
+      {
+        "args": [
+          12,
+          2,
+          3
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          7,
+          4,
+          5
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          0,
+          1,
+          2
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          1,
+          1,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          20,
+          4,
+          6
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          100,
+          5,
+          15
+        ],
+        "expected": 14
+      },
+      {
+        "args": [
+          3,
+          4,
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          5,
+          5,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          20,
+          2,
+          4
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          50,
+          7,
+          11
+        ],
+        "expected": 11
+      },
+      {
+        "args": [
+          11,
+          1,
+          2
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          36,
+          6,
+          9
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          18,
+          9,
+          6
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          2,
+          1,
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          100,
+          8,
+          10
+        ],
+        "expected": 18
+      }
+    ],
+    "name": "exclusive"
+  },
+  {
+    "id": "N10",
+    "spec": "Count integers in the inclusive interval [lo,hi] divisible by positive k, including zero if applicable. lo <= hi and either endpoint can be negative.",
+    "buggy": "def multiples(lo, hi, k):\n    low = lo // k\n    high = hi // k\n    return high - low + 1",
+    "ref": "def multiples(lo, hi, k):\n    return sum(i%k==0 for i in range(lo,hi+1))",
+    "visible": [
+      {
+        "args": [
+          1,
+          9,
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          -6,
+          5,
+          2
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          0,
+          0,
+          3
+        ],
+        "expected": 1
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          -5,
+          -2,
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          -1,
+          1,
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3,
+          3,
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          4,
+          4,
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          0,
+          7,
+          2
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          8,
+          16,
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          2,
+          3,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          -8,
+          0,
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          -10,
+          -9,
+          4
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          -10,
+          6,
+          5
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          7,
+          18,
+          1
+        ],
+        "expected": 12
+      },
+      {
+        "args": [
+          -7,
+          15,
+          5
+        ],
+        "expected": 5
+      }
+    ],
+    "name": "multiples"
+  },
+  {
+    "id": "N11",
+    "spec": "A counter of width b bits wraps after 2**b - 1. Given two readings x then y and fewer than 2**b increments between them, return the number of increments. b >= 1.",
+    "buggy": "def steps(x, y, b):\n    if y >= x:\n        return y-x\n    top = (1 << b) - 1\n    return top - x + y",
+    "ref": "def steps(x, y, b):\n    return (y-x)%(2**b)",
+    "visible": [
+      {
+        "args": [
+          7,
+          1,
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          0,
+          2,
+          2
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          1,
+          1,
+          1
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          0,
+          0,
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          1,
+          0,
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          3,
+          0,
+          2
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          255,
+          2,
+          8
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          15,
+          14,
+          4
+        ],
+        "expected": 15
+      },
+      {
+        "args": [
+          0,
+          7,
+          3
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          31,
+          31,
+          5
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          10,
+          5,
+          4
+        ],
+        "expected": 11
+      },
+      {
+        "args": [
+          63,
+          13,
+          6
+        ],
+        "expected": 14
+      },
+      {
+        "args": [
+          3,
+          7,
+          4
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          17,
+          19,
+          8
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          128,
+          0,
+          8
+        ],
+        "expected": 128
+      }
+    ],
+    "name": "steps"
+  },
+  {
+    "id": "N12",
+    "spec": "Return the smallest integer m >= n whose decimal digits are all distinct. n is an integer from 0 to 9000.",
+    "buggy": "def next_unique(n):\n    m = n\n    while len(set(str(m))) != len(str(n)):\n        m += 1\n        if m >= 10000:\n            return -1\n    return m",
+    "ref": "def next_unique(n):\n    return next(x for x in range(n,10000) if len(str(x)) == len(set(str(x))))",
+    "visible": [
+      {
+        "args": [
+          99
+        ],
+        "expected": 102
+      },
+      {
+        "args": [
+          123
+        ],
+        "expected": 123
+      },
+      {
+        "args": [
+          11
+        ],
+        "expected": 12
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          7
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          22
+        ],
+        "expected": 23
+      },
+      {
+        "args": [
+          98
+        ],
+        "expected": 98
+      },
+      {
+        "args": [
+          100
+        ],
+        "expected": 102
+      },
+      {
+        "args": [
+          103
+        ],
+        "expected": 103
+      },
+      {
+        "args": [
+          111
+        ],
+        "expected": 120
+      },
+      {
+        "args": [
+          998
+        ],
+        "expected": 1023
+      },
+      {
+        "args": [
+          999
+        ],
+        "expected": 1023
+      },
+      {
+        "args": [
+          1000
+        ],
+        "expected": 1023
+      },
+      {
+        "args": [
+          3333
+        ],
+        "expected": 3401
+      },
+      {
+        "args": [
+          8999
+        ],
+        "expected": 9012
+      }
+    ],
+    "name": "next_unique"
+  },
+  {
+    "id": "S01",
+    "spec": "Return the length of the longest proper prefix of string s that is also a suffix. Overlap is allowed. Return 0 if none exists, including for an empty string.",
+    "buggy": "def border_length(s):\n    best = 0\n    for k in range(1, len(s) // 2 + 1):\n        if s[:k] == s[-k:]:\n            best = k\n    return best",
+    "ref": "def border_length(s):\n    for k in range(len(s) - 1, 0, -1):\n        if s.endswith(s[:k]):\n            return k\n    return 0",
+    "visible": [
+      {
+        "args": [
+          "abababa"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "chat"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "aaa"
+        ],
+        "expected": 2
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "a"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "aa"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "abba"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "abcabcab"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "aaaaaa"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "abacaba"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "xyzabxyz"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "ABab"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "2222"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "abaaba"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "raindrop"
+        ],
+        "expected": 0
+      }
+    ],
+    "name": "border_length"
+  },
+  {
+    "id": "S02",
+    "spec": "Split string s at each | immediately preceded by an even number of consecutive backslashes (zero counts as even). Keep all backslashes, unsplit pipes, and empty fields. Return a list of strings.",
+    "buggy": "def split_pipes(s):\n    fields = ['']\n    for i, ch in enumerate(s):\n        if ch == '|' and (i == 0 or s[i-1] != '\\\\'):\n            fields.append('')\n        else:\n            fields[-1] += ch\n    return fields",
+    "ref": "def split_pipes(s):\n    result = []\n    start = streak = 0\n    for i, c in enumerate(s):\n        if c == '|' and streak % 2 == 0:\n            result.append(s[start:i])\n            start = i + 1\n        streak = streak + 1 if c == '\\\\' else 0\n    return result + [s[start:]]",
+    "visible": [
+      {
+        "args": [
+          "a\\\\|b"
+        ],
+        "expected": [
+          "a\\\\",
+          "b"
+        ]
+      },
+      {
+        "args": [
+          "a\\|b|c"
+        ],
+        "expected": [
+          "a\\|b",
+          "c"
+        ]
+      },
+      {
+        "args": [
+          "a||b"
+        ],
+        "expected": [
+          "a",
+          "",
+          "b"
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": [
+          ""
+        ]
+      },
+      {
+        "args": [
+          "|"
+        ],
+        "expected": [
+          "",
+          ""
+        ]
+      },
+      {
+        "args": [
+          "\\|"
+        ],
+        "expected": [
+          "\\|"
+        ]
+      },
+      {
+        "args": [
+          "\\\\|"
+        ],
+        "expected": [
+          "\\\\",
+          ""
+        ]
+      },
+      {
+        "args": [
+          "\\\\\\|"
+        ],
+        "expected": [
+          "\\\\\\|"
+        ]
+      },
+      {
+        "args": [
+          "x\\\\\\\\|z"
+        ],
+        "expected": [
+          "x\\\\\\\\",
+          "z"
+        ]
+      },
+      {
+        "args": [
+          "\\a|b"
+        ],
+        "expected": [
+          "\\a",
+          "b"
+        ]
+      },
+      {
+        "args": [
+          "|a\\\\|b|"
+        ],
+        "expected": [
+          "",
+          "a\\\\",
+          "b",
+          ""
+        ]
+      },
+      {
+        "args": [
+          "x\\|y\\\\|z"
+        ],
+        "expected": [
+          "x\\|y\\\\",
+          "z"
+        ]
+      },
+      {
+        "args": [
+          "\\\\||"
+        ],
+        "expected": [
+          "\\\\",
+          "",
+          ""
+        ]
+      },
+      {
+        "args": [
+          "end\\"
+        ],
+        "expected": [
+          "end\\"
+        ]
+      },
+      {
+        "args": [
+          "\\\\a\\|b"
+        ],
+        "expected": [
+          "\\\\a\\|b"
+        ]
+      }
+    ],
+    "name": "split_pipes"
+  },
+  {
+    "id": "S03",
+    "spec": "For a string s and positive integer k, return the number of maximal runs of identical consecutive characters whose length is at least k. Count each qualifying run once.",
+    "buggy": "def count_runs(s, k):\n    count = length = 0\n    for i, c in enumerate(s):\n        length = length + 1 if i and c == s[i-1] else 1\n        if length >= k:\n            count += 1\n    return count",
+    "ref": "def count_runs(s, k):\n    total = start = 0\n    while start < len(s):\n        end = start + 1\n        while end < len(s) and s[end] == s[start]:\n            end += 1\n        total += int(end - start >= k)\n        start = end\n    return total",
+    "visible": [
+      {
+        "args": [
+          "aabbbbcc",
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "aba",
+          1
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "zzz",
+          2
+        ],
+        "expected": 1
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          "",
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "a",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "aa",
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "abbbba",
+          4
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "aaabbbaa",
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "00001111",
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "zzzzzzzz",
+          1
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "aaaAAA",
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "aaababb",
+          1
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          "xyzyz",
+          2
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "  bb   ",
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "cccccddddde",
+          4
+        ],
+        "expected": 2
+      }
+    ],
+    "name": "count_runs"
+  },
+  {
+    "id": "S04",
+    "spec": "For lowercase string s, return the smallest nonnegative number of left rotations giving its lexicographically smallest rotation. One left rotation moves the first letter to the end. Return 0 for empty s.",
+    "buggy": "def best_turn(s):\n    best, shift = s, 0\n    for k in range(1, len(s)):\n        candidate = s[k:] + s[:k]\n        if candidate <= best:\n            best, shift = candidate, k\n    return shift",
+    "ref": "def best_turn(s):\n    if not s:\n        return 0\n    rotations = [s[i:] + s[:i] for i in range(len(s))]\n    return rotations.index(min(rotations))",
+    "visible": [
+      {
+        "args": [
+          "baba"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "cat"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "aaa"
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "x"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "aa"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "ab"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "ba"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "abcabc"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "cdabcdab"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "abca"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "banana"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "zazaza"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "zzzzzz"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "acabac"
+        ],
+        "expected": 2
+      }
+    ],
+    "name": "best_turn"
+  },
+  {
+    "id": "S05",
+    "spec": "Split an ASCII letter string s into words before each uppercase letter that follows a lowercase letter or that follows an uppercase letter and precedes a lowercase letter. Never split at index 0. Preserve case. Empty input returns [].",
+    "buggy": "def split_caps(s):\n    if not s:\n        return []\n    words = [s[0]]\n    for i in range(1, len(s)):\n        if s[i].isupper() and s[i-1].islower():\n            words.append(s[i])\n        else:\n            words[-1] += s[i]\n    return words",
+    "ref": "def split_caps(s):\n    cuts = [0]\n    for i in range(1, len(s)):\n        if s[i].isupper() and (s[i-1].islower() or s[i+1:i+2].islower()):\n            cuts.append(i)\n    cuts.append(len(s))\n    return [s[a:b] for a, b in zip(cuts, cuts[1:]) if a < b]",
+    "visible": [
+      {
+        "args": [
+          "parseHTTPData"
+        ],
+        "expected": [
+          "parse",
+          "HTTP",
+          "Data"
+        ]
+      },
+      {
+        "args": [
+          "redFox"
+        ],
+        "expected": [
+          "red",
+          "Fox"
+        ]
+      },
+      {
+        "args": [
+          "AA"
+        ],
+        "expected": [
+          "AA"
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "a"
+        ],
+        "expected": [
+          "a"
+        ]
+      },
+      {
+        "args": [
+          "B"
+        ],
+        "expected": [
+          "B"
+        ]
+      },
+      {
+        "args": [
+          "XMLReader"
+        ],
+        "expected": [
+          "XML",
+          "Reader"
+        ]
+      },
+      {
+        "args": [
+          "myURL"
+        ],
+        "expected": [
+          "my",
+          "URL"
+        ]
+      },
+      {
+        "args": [
+          "aBCdEf"
+        ],
+        "expected": [
+          "a",
+          "B",
+          "Cd",
+          "Ef"
+        ]
+      },
+      {
+        "args": [
+          "IOStreamID"
+        ],
+        "expected": [
+          "IO",
+          "Stream",
+          "ID"
+        ]
+      },
+      {
+        "args": [
+          "NASA"
+        ],
+        "expected": [
+          "NASA"
+        ]
+      },
+      {
+        "args": [
+          "ABc"
+        ],
+        "expected": [
+          "A",
+          "Bc"
+        ]
+      },
+      {
+        "args": [
+          "ABcDEf"
+        ],
+        "expected": [
+          "A",
+          "Bc",
+          "D",
+          "Ef"
+        ]
+      },
+      {
+        "args": [
+          "goldFish"
+        ],
+        "expected": [
+          "gold",
+          "Fish"
+        ]
+      },
+      {
+        "args": [
+          "StartHTTPServerNow"
+        ],
+        "expected": [
+          "Start",
+          "HTTP",
+          "Server",
+          "Now"
+        ]
+      }
+    ],
+    "name": "split_caps"
+  },
+  {
+    "id": "S06",
+    "spec": "Reverse the order of all ASCII letters in s, preserving each letter's case as it moves. All nonletters, including digits, must stay at their original positions. Return the resulting string.",
+    "buggy": "def flip_letters(s):\n    pool = [c for c in s if c.isalnum()]\n    out = ''\n    for c in s:\n        out += pool.pop() if c.isalnum() else c\n    return out",
+    "ref": "def flip_letters(s):\n    letters = [c for c in s if c.isalpha()]\n    return ''.join(letters.pop() if x.isalpha() else x for x in s)",
+    "visible": [
+      {
+        "args": [
+          "A1bc!"
+        ],
+        "expected": "c1bA!"
+      },
+      {
+        "args": [
+          "ab-c"
+        ],
+        "expected": "cb-a"
+      },
+      {
+        "args": [
+          "12"
+        ],
+        "expected": "12"
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "z"
+        ],
+        "expected": "z"
+      },
+      {
+        "args": [
+          "0a"
+        ],
+        "expected": "0a"
+      },
+      {
+        "args": [
+          "a9B"
+        ],
+        "expected": "B9a"
+      },
+      {
+        "args": [
+          "abc42"
+        ],
+        "expected": "cba42"
+      },
+      {
+        "args": [
+          "A b,C"
+        ],
+        "expected": "C b,A"
+      },
+      {
+        "args": [
+          "12!34"
+        ],
+        "expected": "12!34"
+      },
+      {
+        "args": [
+          "w3-b2?"
+        ],
+        "expected": "b3-w2?"
+      },
+      {
+        "args": [
+          "-!"
+        ],
+        "expected": "-!"
+      },
+      {
+        "args": [
+          "AB:1c-d"
+        ],
+        "expected": "dc:1B-A"
+      },
+      {
+        "args": [
+          "ab0"
+        ],
+        "expected": "ba0"
+      },
+      {
+        "args": [
+          "a1b2C3"
+        ],
+        "expected": "C1b2a3"
+      }
+    ],
+    "name": "flip_letters"
+  },
+  {
+    "id": "S07",
+    "spec": "For string s and nonempty string pattern, list all zero-based start indices of substrings that are permutations of pattern, in increasing order. Respect multiplicity and allow overlapping matches.",
+    "buggy": "def permutation_starts(s, pattern):\n    width = len(pattern)\n    out = []\n    for i in range(len(s) - width + 1):\n        if set(s[i:i+width]) == set(pattern):\n            out.append(i)\n    return out",
+    "ref": "def permutation_starts(s, pattern):\n    target = sorted(pattern)\n    return [i for i in range(len(s)) if sorted(s[i:i+len(pattern)]) == target]",
+    "visible": [
+      {
+        "args": [
+          "aabb",
+          "aab"
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          "abcba",
+          "bc"
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          "bbb",
+          "b"
+        ],
+        "expected": [
+          0,
+          1,
+          2
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          "",
+          "a"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "abc",
+          "abcd"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "aaa",
+          "aa"
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          "abaaba",
+          "baa"
+        ],
+        "expected": [
+          0,
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          "baababba",
+          "abb"
+        ],
+        "expected": [
+          3,
+          4,
+          5
+        ]
+      },
+      {
+        "args": [
+          "bacccba",
+          "aabc"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "abbaa",
+          "aaaab"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "abcaba",
+          "aabc"
+        ],
+        "expected": [
+          0,
+          2
+        ]
+      },
+      {
+        "args": [
+          "ababab",
+          "abb"
+        ],
+        "expected": [
+          1,
+          3
+        ]
+      },
+      {
+        "args": [
+          "XXx",
+          "Xxx"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "123321",
+          "122"
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "cccba",
+          "abc"
+        ],
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "name": "permutation_starts"
+  },
+  {
+    "id": "S08",
+    "spec": "Repeatedly delete the leftmost adjacent pair of identical characters in string s until no such pair remains. Return the remaining string, possibly empty.",
+    "buggy": "def cancel_pairs(s):\n    out = ''\n    i = 0\n    while i < len(s):\n        if i + 1 < len(s) and s[i] == s[i+1]:\n            i += 2\n        else:\n            out += s[i]\n            i += 1\n    return out",
+    "ref": "def cancel_pairs(s):\n    stack = []\n    for c in s:\n        if stack and stack[-1] == c:\n            stack.pop()\n        else:\n            stack.append(c)\n    return ''.join(stack)",
+    "visible": [
+      {
+        "args": [
+          "abba"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "aba"
+        ],
+        "expected": "aba"
+      },
+      {
+        "args": [
+          "xxx"
+        ],
+        "expected": "x"
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "k"
+        ],
+        "expected": "k"
+      },
+      {
+        "args": [
+          "zz"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "aaaa"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "abccba"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "abbaca"
+        ],
+        "expected": "ca"
+      },
+      {
+        "args": [
+          "aaabba"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "bbaabb"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "aaBBaa"
+        ],
+        "expected": ""
+      },
+      {
+        "args": [
+          "xyzzya"
+        ],
+        "expected": "xa"
+      },
+      {
+        "args": [
+          "abccbb"
+        ],
+        "expected": "ab"
+      },
+      {
+        "args": [
+          "1221334"
+        ],
+        "expected": "4"
+      }
+    ],
+    "name": "cancel_pairs"
+  },
+  {
+    "id": "S09",
+    "spec": "Given a binary string s, return the length of its longest contiguous substring with alternating bits. A single bit has length 1. Return 0 for an empty string.",
+    "buggy": "def longest_alternation(s):\n    current = best = 0\n    for i, ch in enumerate(s):\n        if i == 0 or ch != s[i-1]:\n            current += 1\n        else:\n            current = 0\n        best = max(best, current)\n    return best",
+    "ref": "def longest_alternation(s):\n    start = size = 0\n    for i in range(len(s)):\n        if i > 0 and s[i] == s[i-1]:\n            start = i\n        size = max(size, i - start + 1)\n    return size",
+    "visible": [
+      {
+        "args": [
+          "00101"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          "1010"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          "1"
+        ],
+        "expected": 1
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "0"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "00"
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          "10"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "111000"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "1101"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "10110101"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "0100110101"
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          "01110"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "00010"
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          "1010101"
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          "1000101010"
+        ],
+        "expected": 7
+      }
+    ],
+    "name": "longest_alternation"
+  },
+  {
+    "id": "S10",
+    "spec": "Greedily wrap the whitespace-separated words of string s into lines of at most width characters, with one space between words. Keep each overlong word alone and intact. Return a list of lines, or [] if there are no words. Width is a positive integer.",
+    "buggy": "def wrap_lines(s, width):\n    lines = []\n    for word in s.split():\n        if lines and len(lines[-1]) + len(word) <= width:\n            lines[-1] += ' ' + word\n        else:\n            lines.append(word)\n    return lines",
+    "ref": "def wrap_lines(s, width):\n    lines, line = [], ''\n    for word in s.split():\n        trial = line + ' ' + word if line else word\n        if line and len(trial) > width:\n            lines.append(line)\n            line = word\n        else:\n            line = trial\n    return lines + ([line] if line else [])",
+    "visible": [
+      {
+        "args": [
+          "abc de f",
+          5
+        ],
+        "expected": [
+          "abc",
+          "de f"
+        ]
+      },
+      {
+        "args": [
+          "one  two",
+          7
+        ],
+        "expected": [
+          "one two"
+        ]
+      },
+      {
+        "args": [
+          "longest a",
+          3
+        ],
+        "expected": [
+          "longest",
+          "a"
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          "",
+          1
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "    ",
+          4
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          "a b c",
+          1
+        ],
+        "expected": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "args": [
+          "a b c",
+          2
+        ],
+        "expected": [
+          "a",
+          "b",
+          "c"
+        ]
+      },
+      {
+        "args": [
+          "a b c",
+          3
+        ],
+        "expected": [
+          "a b",
+          "c"
+        ]
+      },
+      {
+        "args": [
+          "red blue",
+          7
+        ],
+        "expected": [
+          "red",
+          "blue"
+        ]
+      },
+      {
+        "args": [
+          "red blue",
+          8
+        ],
+        "expected": [
+          "red blue"
+        ]
+      },
+      {
+        "args": [
+          "   a    bc  ",
+          3
+        ],
+        "expected": [
+          "a",
+          "bc"
+        ]
+      },
+      {
+        "args": [
+          "hi bigword hi",
+          2
+        ],
+        "expected": [
+          "hi",
+          "bigword",
+          "hi"
+        ]
+      },
+      {
+        "args": [
+          "X X X X X",
+          4
+        ],
+        "expected": [
+          "X X",
+          "X X",
+          "X"
+        ]
+      },
+      {
+        "args": [
+          "aa b cc d",
+          6
+        ],
+        "expected": [
+          "aa b",
+          "cc d"
+        ]
+      },
+      {
+        "args": [
+          "hi to us",
+          4
+        ],
+        "expected": [
+          "hi",
+          "to",
+          "us"
+        ]
+      }
+    ],
+    "name": "wrap_lines"
+  },
+  {
+    "id": "S11",
+    "spec": "Return a boolean indicating whether a one-to-one mapping of characters can transform string a into string b, in order. Equal characters must map alike and distinct characters must map differently. Two empty strings qualify.",
+    "buggy": "def same_pattern(a, b):\n    if len(a) != len(b):\n        return False\n    mapping = {}\n    for x, y in zip(a, b):\n        if x in mapping and mapping[x] != y:\n            return False\n        mapping[x] = y\n    return True",
+    "ref": "def same_pattern(a, b):\n    if len(a) != len(b):\n        return False\n    return all((a[i] == a[j]) == (b[i] == b[j]) for i in range(len(a)) for j in range(i))",
+    "visible": [
+      {
+        "args": [
+          "ab",
+          "xx"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "aa",
+          "xy"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "aba",
+          "xyx"
+        ],
+        "expected": true
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          "",
+          ""
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "a",
+          ""
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "q",
+          "z"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "aa",
+          "zz"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "aba",
+          "aaa"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "abbc",
+          "xyyx"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "abc",
+          "aba"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "aba",
+          "abc"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "cacao",
+          "babab"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "paper",
+          "title"
+        ],
+        "expected": true
+      },
+      {
+        "args": [
+          "123",
+          "111"
+        ],
+        "expected": false
+      },
+      {
+        "args": [
+          "foo",
+          "bar"
+        ],
+        "expected": false
+      }
+    ],
+    "name": "same_pattern"
+  },
+  {
+    "id": "S12",
+    "spec": "For a string s containing only ( and ), return the length of its longest contiguous well-formed parentheses substring. Return 0 if none exists.",
+    "buggy": "def balanced_length(s):\n    stack = [-1]\n    best = 0\n    for i, c in enumerate(s):\n        if c == '(':\n            stack.append(i)\n        else:\n            stack.pop()\n            if not stack:\n                stack.append(i + 1)\n            else:\n                best = max(best, i-stack[-1])\n    return best",
+    "ref": "def balanced_length(s):\n    best = 0\n    for i in range(len(s)):\n        level = 0\n        for j in range(i,len(s)):\n            level += 1 if s[j]=='(' else -1\n            if level < 0:\n                break\n            if level == 0:\n                best = max(best, j-i+1)\n    return best",
+    "visible": [
+      {
+        "args": [
+          ")()"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "(()"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "()()"
+        ],
+        "expected": 4
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          ""
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "("
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "))"
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          "()"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          "(()())"
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          "(()()"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          "())()"
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          ")))()()"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          "((())"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          ")()())"
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          "()())(()())"
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          ")((()))"
+        ],
+        "expected": 6
+      }
+    ],
+    "name": "balanced_length"
+  },
+  {
+    "id": "L01",
+    "spec": "Return up to k distinct integers from nums in decreasing frequency order. Break ties by earlier first appearance in nums. k is nonnegative. Return a list, possibly empty.",
+    "buggy": "def popular(nums, k):\n    freq = {}\n    for x in nums:\n        freq[x] = freq.get(x, 0) + 1\n    ranked = sorted(freq, key=lambda x: (freq[x], x), reverse=True)\n    return ranked[:k]",
+    "ref": "def popular(nums, k):\n    values = []\n    for x in nums:\n        if x not in values:\n            values.append(x)\n    return sorted(values, key=lambda x: -nums.count(x))[:k]",
+    "visible": [
+      {
+        "args": [
+          [
+            4,
+            1,
+            4,
+            2,
+            1
+          ],
+          3
+        ],
+        "expected": [
+          4,
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            7,
+            2,
+            7
+          ],
+          1
+        ],
+        "expected": [
+          2
+        ]
+      },
+      {
+        "args": [
+          [],
+          2
+        ],
+        "expected": []
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            9,
+            4,
+            3
+          ],
+          5
+        ],
+        "expected": [
+          9,
+          4,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            9,
+            8
+          ],
+          2
+        ],
+        "expected": [
+          1,
+          9
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4,
+            3,
+            3,
+            2,
+            2
+          ],
+          2
+        ],
+        "expected": [
+          4,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            -3,
+            -2
+          ],
+          2
+        ],
+        "expected": [
+          -1,
+          -3
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            0,
+            0,
+            3,
+            3
+          ],
+          1
+        ],
+        "expected": [
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            5
+          ],
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            2,
+            1,
+            4
+          ],
+          4
+        ],
+        "expected": [
+          1,
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            0,
+            1,
+            5
+          ],
+          2
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            9,
+            9
+          ],
+          6
+        ],
+        "expected": [
+          9
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            3,
+            4,
+            1,
+            1
+          ],
+          3
+        ],
+        "expected": [
+          1,
+          5,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            8,
+            8,
+            2,
+            5,
+            5
+          ],
+          3
+        ],
+        "expected": [
+          2,
+          8,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            4,
+            2,
+            2
+          ],
+          1
+        ],
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "name": "popular"
+  },
+  {
+    "id": "L02",
+    "spec": "Count the nonempty contiguous slices of the integer list nums whose sum equals target. Different start or end indices count separately. Return 0 for empty input.",
+    "buggy": "def target_slices(nums, target):\n    freq = {0: 1}\n    total = matches = 0\n    for x in nums:\n        total += x\n        matches += freq.get(total - target, 0)\n        freq[total] = 1\n    return matches",
+    "ref": "def target_slices(nums, target):\n    return sum(sum(nums[i:j]) == target for i in range(len(nums)) for j in range(i + 1, len(nums) + 1))",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          3
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ],
+          0
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            -1,
+            1,
+            -1
+          ],
+          -1
+        ],
+        "expected": 3
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            -3
+          ],
+          -3
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            2
+          ],
+          4
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            3,
+            -3,
+            3
+          ],
+          3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            0,
+            2
+          ],
+          2
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            -1,
+            0
+          ],
+          0
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            -2,
+            1,
+            1,
+            3,
+            -3
+          ],
+          0
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            4,
+            5
+          ],
+          3
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          0
+        ],
+        "expected": 10
+      },
+      {
+        "args": [
+          [
+            4,
+            -1,
+            -1,
+            -2,
+            4
+          ],
+          4
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            -1,
+            1,
+            -1,
+            1
+          ],
+          1
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            -3,
+            2
+          ],
+          2
+        ],
+        "expected": 3
+      }
+    ],
+    "name": "target_slices"
+  },
+  {
+    "id": "L03",
+    "spec": "Return the length of the longest contiguous slice of nums with all integer values distinct. The empty list has length 0.",
+    "buggy": "def distinct_span(nums):\n    last = {}\n    left = best = 0\n    for i, x in enumerate(nums):\n        if x in last:\n            left = last[x] + 1\n        last[x] = i\n        best = max(best, i - left + 1)\n    return best",
+    "ref": "def distinct_span(nums):\n    best = 0\n    for i in range(len(nums)):\n        seen = set()\n        for x in nums[i:]:\n            if x in seen:\n                break\n            seen.add(x)\n        best = max(best, len(seen))\n    return best",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            1
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            1
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            9,
+            9,
+            9
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            1,
+            3
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            1,
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            -2,
+            1,
+            0
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            -3,
+            4,
+            4,
+            -3,
+            2,
+            1
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            0,
+            2,
+            3,
+            0
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            3,
+            3,
+            2
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            6,
+            5,
+            4,
+            3
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            3,
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            3,
+            4,
+            4,
+            1,
+            5
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            2,
+            0,
+            2,
+            2,
+            0,
+            1,
+            2
+          ]
+        ],
+        "expected": 3
+      }
+    ],
+    "name": "distinct_span"
+  },
+  {
+    "id": "L04",
+    "spec": "Return the maximum sum of exactly width consecutive integers of nums. Return None when width is nonpositive or exceeds the list length. Negative sums are valid.",
+    "buggy": "def window_max(nums, width):\n    if width <= 0 or width > len(nums):\n        return None\n    current = sum(nums[:width])\n    best = max(0, current)\n    for i in range(width, len(nums)):\n        current += nums[i] - nums[i - width]\n        best = max(best, current)\n    return best",
+    "ref": "def window_max(nums, width):\n    if not 1 <= width <= len(nums):\n        return None\n    return max(sum(nums[i:i + width]) for i in range(len(nums) - width + 1))",
+    "visible": [
+      {
+        "args": [
+          [
+            4,
+            -1,
+            8
+          ],
+          2
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            -8,
+            -1,
+            -3
+          ],
+          2
+        ],
+        "expected": -4
+      },
+      {
+        "args": [
+          [
+            2
+          ],
+          2
+        ],
+        "expected": null
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            -3
+          ],
+          1
+        ],
+        "expected": -3
+      },
+      {
+        "args": [
+          [
+            0
+          ],
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          -1
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            3,
+            4
+          ],
+          0
+        ],
+        "expected": null
+      },
+      {
+        "args": [
+          [
+            -6,
+            -2,
+            1,
+            -9
+          ],
+          3
+        ],
+        "expected": -7
+      },
+      {
+        "args": [
+          [
+            -1,
+            -2,
+            -3
+          ],
+          3
+        ],
+        "expected": -6
+      },
+      {
+        "args": [
+          [
+            -10,
+            -3,
+            -1
+          ],
+          1
+        ],
+        "expected": -1
+      },
+      {
+        "args": [
+          [
+            9,
+            -12,
+            10
+          ],
+          2
+        ],
+        "expected": -2
+      },
+      {
+        "args": [
+          [
+            -5,
+            4,
+            0,
+            3
+          ],
+          2
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            -5,
+            -6
+          ],
+          2
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            -4,
+            0
+          ],
+          4
+        ],
+        "expected": 0
+      }
+    ],
+    "name": "window_max"
+  },
+  {
+    "id": "L05",
+    "spec": "Encode nums as a list of [integer, count] pairs, one per maximal run of equal consecutive values in the original order. Return [] for an empty list.",
+    "buggy": "def run_counts(nums):\n    if not nums:\n        return []\n    pairs = []\n    start = 0\n    for i in range(1, len(nums)):\n        if nums[i] != nums[start]:\n            pairs.append([nums[start], i - start])\n            start = i\n    return pairs",
+    "ref": "def run_counts(nums):\n    pairs = []\n    for x in nums:\n        if pairs and pairs[-1][0] == x:\n            pairs[-1][1] += 1\n        else:\n            pairs.append([x, 1])\n    return pairs",
+    "visible": [
+      {
+        "args": [
+          [
+            2,
+            2,
+            0,
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            1,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            -3
+          ]
+        ],
+        "expected": [
+          [
+            -3,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            3,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            3
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            1,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            4,
+            1
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            4,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            -1,
+            -1,
+            3,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            3,
+            1
+          ],
+          [
+            -1,
+            2
+          ],
+          [
+            3,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            -2,
+            -2,
+            -2,
+            0,
+            -2
+          ]
+        ],
+        "expected": [
+          [
+            -2,
+            3
+          ],
+          [
+            0,
+            1
+          ],
+          [
+            -2,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            2,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            3,
+            7,
+            3,
+            7
+          ]
+        ],
+        "expected": [
+          [
+            7,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            3,
+            1
+          ],
+          [
+            7,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            4,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            -7,
+            7,
+            -7,
+            -7
+          ]
+        ],
+        "expected": [
+          [
+            -7,
+            1
+          ],
+          [
+            7,
+            1
+          ],
+          [
+            -7,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            2,
+            3,
+            3,
+            3
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            3,
+            3
+          ]
+        ]
+      }
+    ],
+    "name": "run_counts"
+  },
+  {
+    "id": "L06",
+    "spec": "Return the longest length of a contiguous slice of nums whose successive differences are nonzero and alternate in sign. Any singleton counts as length 1. Return 0 if empty.",
+    "buggy": "def zigzag(nums):\n    previous = 0\n    run = best = 1 if nums else 0\n    for i in range(1, len(nums)):\n        diff = nums[i] - nums[i-1]\n        run = run + 1 if diff * previous < 0 else 2\n        previous = diff\n        best = max(best, run)\n    return best",
+    "ref": "def zigzag(nums):\n    best = 0\n    for i in range(len(nums)):\n        prev = 0\n        best = max(best, 1)\n        for j in range(i + 1, len(nums)):\n            step = nums[j] - nums[j - 1]\n            if step == 0 or step * prev > 0:\n                break\n            best = max(best, j - i + 1)\n            prev = step\n    return best",
+    "visible": [
+      {
+        "args": [
+          [
+            3,
+            1,
+            4,
+            2
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            6,
+            6,
+            6
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            5
+          ]
+        ],
+        "expected": 1
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          []
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            3,
+            2,
+            1,
+            0
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0,
+            0
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            2,
+            2,
+            4,
+            1
+          ]
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            0,
+            3,
+            0,
+            0,
+            -1,
+            2,
+            -1
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            -8,
+            -8,
+            -8
+          ]
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            9,
+            4,
+            4,
+            1
+          ]
+        ],
+        "expected": 2
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            2,
+            1
+          ]
+        ],
+        "expected": 5
+      },
+      {
+        "args": [
+          [
+            3,
+            4,
+            5,
+            4,
+            5
+          ]
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            1
+          ]
+        ],
+        "expected": 2
+      }
+    ],
+    "name": "zigzag"
+  },
+  {
+    "id": "L07",
+    "spec": "For each index of nums, return the distance in forward steps to the first strictly larger integer, wrapping around once. Use 0 when none exists. Return distances in index order, [] if empty.",
+    "buggy": "def next_higher(nums):\n    n = len(nums)\n    out = [0] * n\n    for i in range(n):\n        for step in range(1, n):\n            if nums[(i + step) % n] > nums[i]:\n                out[i] = step\n    return out",
+    "ref": "def next_higher(nums):\n    out = []\n    for i, x in enumerate(nums):\n        ahead = nums[i + 1:] + nums[:i]\n        distance = 0\n        for step, y in enumerate(ahead, 1):\n            if y > x:\n                distance = step\n                break\n        out.append(distance)\n    return out",
+    "visible": [
+      {
+        "args": [
+          [
+            2,
+            5,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          0,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            1
+          ]
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ]
+        ],
+        "expected": [
+          0,
+          0
+        ]
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            -1
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          1,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            6,
+            5,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          2,
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            9,
+            2,
+            9
+          ]
+        ],
+        "expected": [
+          1,
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            3
+          ]
+        ],
+        "expected": [
+          0,
+          0,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            -5,
+            -7,
+            0
+          ]
+        ],
+        "expected": [
+          2,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            0,
+            1,
+            2
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            1,
+            2,
+            3,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          1,
+          3,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            1,
+            9
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            -2,
+            0,
+            -1
+          ]
+        ],
+        "expected": [
+          0,
+          1,
+          0,
+          1
+        ]
+      }
+    ],
+    "name": "next_higher"
+  },
+  {
+    "id": "L08",
+    "spec": "Return all zero-based indices i at which the sum strictly left of i equals the sum strictly right of i in the integer list nums. List them in increasing order. Empty sides sum to 0.",
+    "buggy": "def balanced_indices(nums):\n    right = sum(nums)\n    left = 0\n    pivots = []\n    for i, x in enumerate(nums):\n        if left == right:\n            pivots.append(i)\n        left += x\n        right -= x\n    return pivots",
+    "ref": "def balanced_indices(nums):\n    return [i for i in range(len(nums)) if sum(nums[:i]) == sum(nums[i+1:])]",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            5
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            7
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            0
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            0,
+            -1
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            3,
+            -3,
+            1
+          ]
+        ],
+        "expected": [
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            -2,
+            4,
+            -2
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            -1,
+            1
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            1,
+            -1,
+            1
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            0,
+            1,
+            0
+          ]
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            0,
+            0,
+            4
+          ]
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            7,
+            3,
+            6,
+            5,
+            6
+          ]
+        ],
+        "expected": [
+          3
+        ]
+      }
+    ],
+    "name": "balanced_indices"
+  },
+  {
+    "id": "L09",
+    "spec": "Return the zero-based indices i in increasing order where nums[i] also occurs in the preceding span positions of nums. span is nonnegative. Report each qualifying index once, or [] if none.",
+    "buggy": "def recent_duplicates(nums, span):\n    seen = {}\n    hits = []\n    for i, x in enumerate(nums):\n        if x in seen and i - seen[x] <= span:\n            hits.append(i)\n        if x not in seen:\n            seen[x] = i\n    return hits",
+    "ref": "def recent_duplicates(nums, span):\n    return [i for i, x in enumerate(nums) if x in nums[max(0, i - span):i]]",
+    "visible": [
+      {
+        "args": [
+          [
+            4,
+            1,
+            4
+          ],
+          2
+        ],
+        "expected": [
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            7,
+            7
+          ],
+          1
+        ],
+        "expected": [
+          1,
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2
+          ],
+          3
+        ],
+        "expected": []
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [],
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            4
+          ],
+          1
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            2,
+            2
+          ],
+          0
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            -1,
+            -2,
+            -1,
+            -2,
+            -1
+          ],
+          2
+        ],
+        "expected": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            0,
+            0,
+            1,
+            1
+          ],
+          1
+        ],
+        "expected": [
+          2,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            1,
+            1
+          ],
+          5
+        ],
+        "expected": [
+          2,
+          3,
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            6,
+            6,
+            6,
+            6
+          ],
+          2
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            3,
+            4,
+            9,
+            9,
+            3
+          ],
+          2
+        ],
+        "expected": [
+          4
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          1
+        ],
+        "expected": [
+          1,
+          2,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            5,
+            2,
+            5
+          ],
+          1
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            2,
+            1,
+            3,
+            1
+          ],
+          3
+        ],
+        "expected": [
+          2,
+          3,
+          5
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            -3,
+            3
+          ],
+          2
+        ],
+        "expected": [
+          2
+        ]
+      }
+    ],
+    "name": "recent_duplicates"
+  },
+  {
+    "id": "L10",
+    "spec": "Group all distinct values in the unsorted integer list nums into maximal ranges of consecutive integers. Return [low, high] pairs in ascending order, inclusive at both ends, or [] if empty.",
+    "buggy": "def value_ranges(nums):\n    ranges = []\n    for x in sorted(nums):\n        if ranges and x == ranges[-1][1] + 1:\n            ranges[-1][1] = x\n        else:\n            ranges.append([x, x])\n    return ranges",
+    "ref": "def value_ranges(nums):\n    pool = set(nums)\n    out = []\n    for x in sorted(pool):\n        if x - 1 not in pool:\n            end = x\n            while end + 1 in pool:\n                end += 1\n            out.append([x, end])\n    return out",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            3,
+            2,
+            7
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            3
+          ],
+          [
+            7,
+            7
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            4,
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          []
+        ],
+        "expected": []
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            2
+          ]
+        ],
+        "expected": [
+          [
+            2,
+            2
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            0
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            -2,
+            -1,
+            0,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            -2,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            -4,
+            -2,
+            -4,
+            -1
+          ]
+        ],
+        "expected": [
+          [
+            -4,
+            -4
+          ],
+          [
+            -2,
+            -1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            8,
+            7,
+            7,
+            6,
+            6,
+            4
+          ]
+        ],
+        "expected": [
+          [
+            4,
+            4
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            5,
+            4,
+            2,
+            2,
+            1
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            1,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            1,
+            1
+          ],
+          [
+            3,
+            3
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            10,
+            9,
+            8,
+            7
+          ]
+        ],
+        "expected": [
+          [
+            7,
+            10
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            5,
+            5,
+            5,
+            5
+          ]
+        ],
+        "expected": [
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            -1,
+            1,
+            -1,
+            0
+          ]
+        ],
+        "expected": [
+          [
+            -1,
+            1
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            0,
+            2,
+            1,
+            8,
+            0,
+            9
+          ]
+        ],
+        "expected": [
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            9
+          ]
+        ]
+      },
+      {
+        "args": [
+          [
+            7,
+            8,
+            7,
+            9,
+            12,
+            12
+          ]
+        ],
+        "expected": [
+          [
+            7,
+            9
+          ],
+          [
+            12,
+            12
+          ]
+        ]
+      }
+    ],
+    "name": "value_ranges"
+  },
+  {
+    "id": "L11",
+    "spec": "Count pairs of indices i < j in the integer list nums for which nums[i] + nums[j] <= cap. Count duplicate values at different indices separately. Return 0 if no pair qualifies.",
+    "buggy": "def affordable_pairs(nums, cap):\n    a = sorted(nums)\n    i, j, count = 0, len(a) - 1, 0\n    while i < j:\n        if a[i] + a[j] <= cap:\n            count += 1\n            i += 1\n        else:\n            j -= 1\n    return count",
+    "ref": "def affordable_pairs(nums, cap):\n    return sum(x + y <= cap for i, x in enumerate(nums) for y in nums[i+1:])",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            3
+          ],
+          5
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ],
+          8
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            8,
+            9
+          ],
+          1
+        ],
+        "expected": 0
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [],
+          1
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            9
+          ],
+          18
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            0,
+            0,
+            0,
+            0
+          ],
+          0
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            -2,
+            -1,
+            0
+          ],
+          -1
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            8,
+            1,
+            3,
+            7
+          ],
+          9
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            4,
+            4,
+            4,
+            4,
+            4
+          ],
+          7
+        ],
+        "expected": 0
+      },
+      {
+        "args": [
+          [
+            3,
+            1,
+            2
+          ],
+          3
+        ],
+        "expected": 1
+      },
+      {
+        "args": [
+          [
+            -1,
+            6,
+            5,
+            2,
+            1
+          ],
+          4
+        ],
+        "expected": 4
+      },
+      {
+        "args": [
+          [
+            1,
+            1,
+            1,
+            1,
+            2
+          ],
+          2
+        ],
+        "expected": 6
+      },
+      {
+        "args": [
+          [
+            -7,
+            -2,
+            3,
+            4
+          ],
+          -3
+        ],
+        "expected": 3
+      },
+      {
+        "args": [
+          [
+            9,
+            1,
+            8,
+            2,
+            7
+          ],
+          11
+        ],
+        "expected": 7
+      },
+      {
+        "args": [
+          [
+            1,
+            -1,
+            0,
+            0,
+            1
+          ],
+          0
+        ],
+        "expected": 5
+      }
+    ],
+    "name": "affordable_pairs"
+  },
+  {
+    "id": "L12",
+    "spec": "For each integer in removals, delete the first remaining occurrence of that value in nums if present. Return the list of survivors in original order. Do not mutate either list.",
+    "buggy": "def subtract_values(nums, removals):\n    quota, keep = {}, []\n    for x in removals:\n        quota[x] = quota.get(x, 0) + 1\n    for x in nums:\n        if quota.get(x, 0) > 0:\n            quota[x] = 0\n        else:\n            keep.append(x)\n    return keep",
+    "ref": "def subtract_values(nums, removals):\n    result = nums[:]\n    for x in removals:\n        if x in result:\n            result.remove(x)\n    return result",
+    "visible": [
+      {
+        "args": [
+          [
+            1,
+            2,
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "expected": [
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            3
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          2
+        ]
+      },
+      {
+        "args": [
+          [],
+          [
+            1
+          ]
+        ],
+        "expected": []
+      }
+    ],
+    "hidden": [
+      {
+        "args": [
+          [
+            1
+          ],
+          []
+        ],
+        "expected": [
+          1
+        ]
+      },
+      {
+        "args": [
+          [],
+          []
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            2,
+            1
+          ],
+          [
+            9
+          ]
+        ],
+        "expected": [
+          1,
+          2,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            9,
+            9
+          ],
+          [
+            9,
+            9,
+            9,
+            9
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            1,
+            3,
+            1,
+            2,
+            3,
+            1
+          ],
+          [
+            1,
+            3,
+            1
+          ]
+        ],
+        "expected": [
+          2,
+          3,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            0,
+            -1,
+            0,
+            -1,
+            0
+          ],
+          [
+            0,
+            0,
+            -1,
+            -1
+          ]
+        ],
+        "expected": [
+          0
+        ]
+      },
+      {
+        "args": [
+          [
+            4,
+            4
+          ],
+          [
+            4,
+            4
+          ]
+        ],
+        "expected": []
+      },
+      {
+        "args": [
+          [
+            3,
+            3,
+            3
+          ],
+          [
+            3
+          ]
+        ],
+        "expected": [
+          3,
+          3
+        ]
+      },
+      {
+        "args": [
+          [
+            9,
+            7,
+            7,
+            9
+          ],
+          [
+            7,
+            9,
+            9
+          ]
+        ],
+        "expected": [
+          7
+        ]
+      },
+      {
+        "args": [
+          [
+            2,
+            3,
+            4
+          ],
+          [
+            4,
+            4,
+            3
+          ]
+        ],
+        "expected": [
+          2
+        ]
+      },
+      {
+        "args": [
+          [
+            -2,
+            0,
+            1,
+            -2
+          ],
+          [
+            -2,
+            -2
+          ]
+        ],
+        "expected": [
+          0,
+          1
+        ]
+      },
+      {
+        "args": [
+          [
+            3,
+            4,
+            3,
+            4
+          ],
+          [
+            3,
+            4
+          ]
+        ],
+        "expected": [
+          3,
+          4
+        ]
+      }
+    ],
+    "name": "subtract_values"
+  }
+]

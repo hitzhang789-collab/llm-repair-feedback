@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>单元测试与代码修复 · 逐题回放</title>
+<style>
+:root {color-scheme:light dark;--ink:#142c3b;--muted:#455f6c;--rule:#ccd9df;--brand:#076661;--bg:#fff;--soft:#f1f6f8;--ok:#006553;--plus:#e1f4e9;--bad:#953529;--minus:#fce8e1}
+@media(prefers-color-scheme:dark){:root{--ink:#e8f2f4;--muted:#b3cad3;--rule:#405861;--brand:#67dfcb;--bg:#10232c;--soft:#1b333d;--ok:#9aefc4;--plus:#164339;--bad:#ffbcab;--minus:#58312e}}
+*{box-sizing:border-box}body{margin:auto;max-width:1060px;padding:32px 5% 64px;background:var(--bg);color:var(--ink);font:15px/1.6 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}h1{margin:.1em 0 .5em;font-size:clamp(24px,4vw,34px);letter-spacing:-.03em}h2{font-size:18px;margin:20px 0 6px}p{margin:.5em 0}small,label,summary{color:var(--muted)}small{font-size:13px}select,button{color:inherit;font:inherit;background:var(--bg);padding:9px 12px;border:1px solid var(--rule);border-radius:6px;cursor:pointer;text-align:left}button:hover,select:hover{background:var(--soft)}button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}select{color:var(--ink);width:100%;display:block;min-height:44px;margin-top:4px}#fields{display:grid;grid-template-columns:1fr 1.5fr 2fr;gap:14px}label{font-size:14px}#steps{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:16px 0}#steps span{display:block;font-size:13px}#steps strong{font-size:18px}#steps button{padding:10px 13px}#spec{color:var(--muted);overflow-wrap:anywhere}#score{font-size:15px;color:var(--brand);font-weight:500;border-bottom:1px solid var(--rule);padding:4px 0 14px}.code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere;white-space:pre-wrap;font-size:13px;line-height:1.65;margin:10px 0;tab-size:4}#diff{background:var(--soft);padding:10px 0;border-radius:6px}#diff div{padding:0 12px 0 28px;text-indent:-16px}.add{color:var(--ok);background:var(--plus)}.del{color:var(--bad);background:var(--minus)}summary{cursor:pointer;min-height:34px}details{border-bottom:1px solid var(--rule);padding:8px 0}table{border-collapse:collapse;width:100%;font-size:14px;table-layout:fixed}td,th{text-align:left;vertical-align:top;border-bottom:1px solid var(--rule);padding:8px 6px;overflow-wrap:anywhere}th{font-weight:500;color:var(--muted);font-size:13px}th:first-child{width:14%}th:nth-child(2){width:29%}th:last-child{width:14%}.win{color:var(--ok)}.loss{color:var(--bad)}.rule{margin:24px 0 0;color:var(--muted);font-size:13px}
+@media(max-width:620px){body{padding:16px 4% 40px}#fields{grid-template-columns:2fr 3fr;gap:8px}label:last-child{grid-column:1/-1}#steps{grid-template-columns:1fr 1fr;gap:6px}td,th{font-size:12px;padding:7px 3px}td.code{font-size:12px}select{font-size:16px}th:first-child{width:16%}th:last-child{width:16%}}
+</style>
+<main id="repair-inspector">
+<small>深度学习课程设计　/　Qwen2.5-Coder-Instruct · MLX 4-bit</small>
+<h1>从初稿到第三轮修复</h1>
+<div id="fields">
+<label>模型规模<select id="size"></select></label>
+<label>反馈条件<select id="arm"><option value="B">无反馈</option><option value="D">仅通过数</option><option selected value="C">失败详情</option></select></label>
+<label>测试任务<select id="task"></select></label>
+</div>
+<p id="spec" lang="en"></p>
+<div id="steps" role="group" aria-label="选择代码版本"></div>
+<p id="score" aria-live="polite"></p>
+<h2 id="compare"></h2>
+<small id="legend"></small>
+<div class="code" id="diff"></div>
+<details><summary>查看该版完整代码</summary><pre class="code" id="source"></pre></details>
+<h2>逐例测试结果</h2>
+<table aria-label="可见与隐藏用例"><thead><tr><th>测试</th><th>输入</th><th>期望值</th><th>实际结果</th><th>判定</th></tr></thead><tbody id="cases"></tbody></table>
+<p class="rule">所有分支使用相同的题目和本模型初稿。只有可见测试可以参与反馈，隐藏测试只负责评分。代码按原始记录展示，本页不执行候选程序。</p>
+</main>
+<script type="application/json" id="data">@@DATA@@</script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),data=JSON.parse($("data").textContent);
+const add=(root,tag,text,cls)=>{const e=document.createElement(tag);e.textContent=text;if(cls)e.className=cls;root.append(e);return e};
+const s=$("size"),a=$("arm"),t=$("task"),count=x=>x.filter(y=>y===null).length;
+for(const k of data.sizes)s.add(new Option(k+"B",k));
+for(const [k,v] of Object.entries(data.tasks))t.add(new Option(k+"  "+v[0],k));
+s.value=data.sizes.includes("1.5")?"1.5":data.sizes.at(-1);t.value="N10";
+let step=3;
+function drawDiff(before,after){
+ const box=$("diff");box.replaceChildren();
+ const m=before.length,n=after.length,grid=Array.from({length:m+1},()=>Array(n+1).fill(0));
+ for(let i=m-1;i>=0;i--)for(let j=n-1;j>=0;j--)
+ grid[i][j]=before[i]===after[j]?1+grid[i+1][j+1]:Math.max(grid[i+1][j],grid[i][j+1]);
+ let i=0,j=0,plus=0,minus=0;
+ while(i<m||j<n){
+ if(i<m&&j<n&&before[i]===after[j]){add(box,"div","  "+before[i]);i++;j++}
+ else if(j===n||i<m&&grid[i+1][j]>=grid[i][j+1]){add(box,"div","− "+before[i++],"del");minus++}
+ else {add(box,"div","+ "+after[j++],"add");plus++}
+ }
+ $("legend").textContent=plus+minus?"+ 新增 "+plus+" 行　 − 删除 "+minus+" 行":"代码与上一版相同";
+}
+function render(){
+ const k=t.value,task=data.tasks[k],cases=task[3],runs=data.runs[s.value];
+ const row=i=>runs[k+"-"+(i?a.value:"A")+i],label=i=>i?"第 "+i+" 轮":"初稿";
+ const keys=Object.keys(data.tasks);
+ const uid=(id,i)=>id+"-"+(i?a.value:"A")+i;
+ const totals=i=>keys.filter(id=>count(runs[uid(id,i)][2].slice(3))===12).length;
+ $("spec").textContent=task[1];
+ $("steps").replaceChildren();
+ for(let i=0;i<4;i++){
+ const r=row(i),btn=add($("steps"),"button","");btn.type="button";
+ btn.setAttribute("aria-pressed",String(step===i));
+ add(btn,"span",label(i));add(btn,"strong",count(r[2].slice(3))+" / 12");
+ add(btn,"span","隐藏通过　可见 "+count(r[2].slice(0,3))+"/3");
+ btn.onclick=()=>{step=i;render();$("steps").children[i].focus({preventScroll:true})};
+ }
+ const v=row(step),prev=step?row(step-1):null,h=count(v[2].slice(3)),p=prev?count(prev[2].slice(3)):0;
+ $("score").textContent="全组通过 "+totals(step)+" / 36 题　·　本题"+(step?(h===p?"通过数不变":(h>p?"多通过 ":"少通过 ")+Math.abs(h-p)+" 个隐藏用例"):"初稿通过 "+h+" 个隐藏用例")+(v[1]?"　·　达到生成上限":"");
+ $("compare").textContent=(step?label(step-1):"原始缺陷函数")+" → "+label(step);
+ const after=data.codes[v[0]];
+ drawDiff(prev?data.codes[prev[0]]:task[2].split("\n"),after);
+ $("source").textContent=after.join("\n");
+ const body=$("cases");body.replaceChildren();
+ cases.forEach((c,i)=>{
+ const tr=add(body,"tr",""),ok=v[2][i]===null,old=prev&&prev[2][i]===null;
+ add(tr,"td",i<3?"可见 "+(i+1):"隐藏 "+(i-2));
+ add(tr,"td",c[0],"code");add(tr,"td",c[1],"code");add(tr,"td",ok?c[1]:v[2][i],"code");
+ add(tr,"td",prev&&ok!==old?(ok?"修复":"退步"):(ok?"通过":"失败"),ok?"win":"loss");
+ });
+}
+for(const field of [s,a,t])field.addEventListener("change",render);render();
+})();
+</script></html>
